@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KodaCode versión 2</title>
+<meta name="claude:search" content="Sitio web de KodaCode, una agencia de software que ofrece CRM, tiendas en línea (ecommerce), sistemas ERP, landing pages y software a la medida como aplicaciones móviles. Versión sobria en fondo carbón con acentos canela y un logo animado de un perro pomerania, secciones de servicios, proceso de trabajo, botones para cotizar cada servicio por correo y un formulario de contacto que prepara el mensaje para WhatsApp o correo. Página de agencia, portafolio de servicios, sitio corporativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8ee,#17110d);
+--ink:light-dark(#2b211c,#f6e7cf);
+--muted:light-dark(#6b5446,#cdb79f);
+--cin:#d9863f;--rust:#a85a24;--char:#2b211c;--creamc:#f6e7cf;--pink:#a85a24;
+--hero:#17110d;
+--heroInk:#f6e7cf;
+--soft:light-dark(#f6e7cf,#241a14);
+--card:light-dark(#ffffff,#211812);
+--line:light-dark(#ecd9bd,#3a2a1f);
+--btn:#d9863f;--btnInk:#17110d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(36px,5.4vw,58px)}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:22px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--muted)}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--hero);color:var(--heroInk);border-bottom:1px solid color-mix(in srgb,var(--heroInk) 14%,transparent)}
+nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Manrope,sans-serif;font-weight:700;font-size:24px;margin-right:auto}
+.brand .logo{width:48px;height:48px}
+.brand b{color:var(--creamc);font-weight:700}
+:root .brand b{color:#e8a868}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:700;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover{background:color-mix(in srgb,var(--heroInk) 10%,transparent)}
+.cta{background:var(--btn);color:var(--btnInk)!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:800;display:inline-flex;align-items:center;min-height:48px;border:0;font:inherit;font-weight:800;cursor:pointer}
+.cta:hover{transform:translateY(-1px)}
+.ghost{background:transparent;color:inherit!important;border:2px solid currentColor}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e8a868;outline-offset:3px}
+@media(max-width:760px){.links{display:none}nav .cta{padding:10px 16px;font-size:15px}}
+@media(max-width:420px){.brand{font-size:21px}.brand .logo{width:40px;height:40px}}
+
+/* hero */
+.hero{background:var(--hero);color:var(--heroInk);padding-top:clamp(28px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:inherit;opacity:.88;font-size:clamp(18px,1.6vw,20px)}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.tags li{background:color-mix(in srgb,var(--heroInk) 12%,transparent);padding:6px 14px;border-radius:999px;font-weight:700;font-size:15px}
+.poster{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;margin-inline:auto}
+.disc{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a2617,#1c140f 70%);border:1px solid rgba(217,134,63,.35);box-shadow:0 0 0 18px rgba(217,134,63,.06),0 0 0 36px rgba(217,134,63,.035)}
+.poster .big{position:absolute;inset:4% 2% 2%;width:96%;height:94%}
+.chip{position:absolute;background:var(--card);color:var(--ink);border-radius:16px;padding:10px 14px;font-size:14px;font-weight:700;box-shadow:0 12px 28px -12px rgba(43,33,28,.45);display:flex;gap:10px;align-items:center;white-space:nowrap}
+.chip i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-style:normal;color:#fff;flex:none}
+.chip small{display:block;font-weight:600;color:var(--muted);font-size:13px}
+.c1{top:6%;left:-2%;animation:float 6s ease-in-out infinite}
+.c2{top:66%;right:-4%;animation:float 7s ease-in-out -2s infinite}
+.c3{bottom:2%;left:6%;animation:float 6.5s ease-in-out -4s infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.poster{max-width:420px}.c2{right:0}.c1{left:0}}
+.wave{display:block;width:calc(100% + 2*max(5vw,16px));max-width:none;margin-inline:calc(-1*max(5vw,16px));height:56px;color:var(--bg);margin-top:16px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:36px}
+.svc article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.svc .ic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;margin-bottom:18px}
+.svc .ic svg{width:32px;height:32px}
+.svc ul{padding:0;margin:0 0 18px;list-style:none}
+.svc li{padding:6px 0 6px 28px;position:relative;border-top:1px dashed var(--line)}
+.svc li::before{content:"";position:absolute;left:4px;top:14px;width:12px;height:8px;border-left:3px solid var(--cin);border-bottom:3px solid var(--cin);transform:rotate(-45deg)}
+.svc .for{margin-top:auto;font-size:15px;color:var(--muted);margin-bottom:0}
+.svc .for b{color:var(--ink)}
+
+/* process */
+.proc{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin:36px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{padding:0 22px 0 0;position:relative}
+.steps .dot{width:52px;height:52px;border-radius:50%;background:var(--cin);color:var(--char);display:grid;place-items:center;font-family:Manrope,sans-serif;font-weight:700;font-size:22px;position:relative;z-index:1;margin-bottom:16px}
+.steps li::after{content:"";position:absolute;top:25px;left:52px;right:0;height:3px;background:repeating-linear-gradient(90deg,var(--cin) 0 10px,transparent 10px 18px)}
+.steps li:last-child::after{display:none}
+.steps p{font-size:16px;color:var(--muted)}
+@media(max-width:700px){.steps li{padding:0 0 8px 70px}.steps .dot{position:absolute;left:0;top:0}.steps li::after{left:25px;top:52px;bottom:0;right:auto;width:3px;height:auto;background:repeating-linear-gradient(180deg,var(--cin) 0 10px,transparent 10px 18px)}}
+
+/* why / koda */
+.koda{background:#211812;color:var(--creamc)}
+.koda .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:center}
+.koda p{opacity:.85}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.swatches div{border-radius:16px;aspect-ratio:1/1.15;display:flex;align-items:flex-end;padding:10px;font-size:13px;font-weight:700}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px}
+.vals h3{color:#e8a868}
+.vals p{font-size:16px}
+@media(max-width:820px){.koda .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:36px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column}
+.plan.hot{background:#17110d;color:#f6e7cf;border-color:#17110d}.plan.hot .price{color:#e8a868}
+.plan .badge{align-self:flex-start;background:var(--pink);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;margin-bottom:12px}
+.price{font-family:Manrope,sans-serif;font-weight:600;font-size:clamp(34px,3.6vw,44px);line-height:1;margin:6px 0 4px}
+.price small{font-size:16px;font-family:Inter,sans-serif;font-weight:700;opacity:.75}
+.plan ul{padding-left:20px;margin:16px 0 22px;font-size:16px}
+.plan .cta{margin-top:auto;justify-content:center}
+.plan .badge{background:#d9863f!important;color:#17110d!important}
+.note{font-size:14px;color:var(--muted);margin-top:18px}
+
+/* contact */
+.contact{background:var(--hero);color:var(--heroInk)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+.contact dl{margin:24px 0 0;display:grid;gap:14px}
+.contact dt{font-weight:800;font-size:14px;opacity:.75}
+.contact dd{margin:0;font-size:19px;font-weight:700}
+form{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,36px);display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+form .full{grid-column:1/-1}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+#ok{display:none;background:var(--soft);border-radius:14px;padding:14px;font-weight:700}
+#ok .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}#ok .cta{font-size:15px}
+@media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+
+footer{border-top:1px solid #3a2a1f;background:#100c09;color:var(--creamc);padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer .brand{margin:0;font-size:20px}
+footer .brand b{color:#e8a868!important}
+footer small{opacity:.7;font-size:14px}
+
+/* logo animation */
+.koda-eye{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}
+.koda-earL{transform-box:fill-box;transform-origin:80% 95%;animation:earL 10s ease-in-out infinite}
+.koda-earR{transform-box:fill-box;transform-origin:20% 95%;animation:earR 10s ease-in-out infinite}
+.koda-tongue{transform-box:fill-box;transform-origin:50% 0;animation:none}
+.koda-brL{animation:brL 4s ease-in-out infinite}
+.koda-brR{animation:brR 4s ease-in-out infinite}
+.koda-head{transform-box:fill-box;transform-origin:50% 90%;animation:tilt 14s ease-in-out infinite}
+@keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.1)}}
+@keyframes earL{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(-7deg)}72%{transform:rotate(2deg)}}
+@keyframes earR{0%,62%,100%{transform:rotate(0)}68%{transform:rotate(7deg)}74%{transform:rotate(-2deg)}}
+@keyframes pant{from{transform:scaleY(.85)}to{transform:scaleY(1.12)}}
+@keyframes brL{50%{transform:translateX(-3px)}}
+@keyframes brR{50%{transform:translateX(3px)}}
+@keyframes tilt{0%,30%,100%{transform:rotate(0)}38%{transform:rotate(-3deg)}50%{transform:rotate(-3deg)}58%{transform:rotate(0)}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+  <a class="brand" href="#inicio" aria-label="KodaCode, inicio"><span class="logo" data-koda="small"></span><span>Koda<b>Code</b></span></a>
+  <div class="links">
+    <a href="#servicios">Servicios</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#planes">Cotizar</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <a class="cta" href="#contacto">Cotiza tu proyecto</a>
+</nav>
+</header>
+
+<main>
+<section class="hero band" id="inicio" style="padding-bottom:0">
+  <div class="wrap">
+    <div>
+      <ul class="tags"><li>CRM</li><li>Ecommerce</li><li>ERP</li><li>Landing pages</li><li>Apps y software a la medida</li></ul>
+      <h1>Software leal a tu negocio, hecho a la medida</h1>
+      <p>En KodaCode creamos sistemas que ordenan tus clientes, venden por ti en línea y conectan tu operación de punta a punta. Tecnología seria, trato cercano.</p>
+      <div class="btns">
+        <a class="cta" href="#contacto">Agenda una llamada gratis</a>
+        <a class="cta ghost" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+    <div class="poster" aria-hidden="true">
+      <div class="disc"></div>
+      <div class="big" data-koda="big"></div>
+      <div class="chip c1"><i style="background:#a85a24">◆</i><span>CRM<small>12 prospectos nuevos</small></span></div>
+      <div class="chip c2"><i style="background:#a85a24">$</i><span>Pedido pagado<small>Tienda en línea</small></span></div>
+      <div class="chip c3"><i style="background:#2b211c">▲</i><span>Inventario al día<small>ERP sincronizado</small></span></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 56V28C160 4 320 0 480 14s320 40 480 34 320-34 480-40V56H0z"/></svg>
+</section>
+
+<section class="band" id="servicios">
+  <div class="wrap">
+    <h2>Cinco servicios, un mismo cuidado</h2>
+    <p class="lead">Empieza con lo que necesitas hoy y crece sin rehacer nada. Todo lo que construimos se conecta entre sí.</p>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band proc" id="proceso">
+  <div class="wrap">
+    <h2>Así trabajamos contigo</h2>
+    <p class="lead">Un proceso claro, con entregas que puedes ver y probar desde la primera semana.</p>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band koda" id="koda">
+  <div class="wrap">
+    <div>
+      <h2>¿Por qué Koda?</h2>
+      <p>KodaCode lleva el nombre de Koda, un pomerania pequeño, curioso y muy leal. Sus colores son los de la marca, y su carácter es el de nuestro trabajo: atentos a los detalles y siempre del lado de nuestros clientes.</p>
+      <div class="swatches" aria-label="Paleta de la marca">
+        <div style="background:#d9863f;color:#2b211c">Canela</div>
+        <div style="background:#a85a24;color:#f6e7cf">Café rojizo</div>
+        <div style="background:#f6e7cf;color:#2b211c">Crema</div>
+        <div style="background:#17110d;color:#f6e7cf;border:1px solid #4a3426">Carbón</div>
+      </div>
+    </div>
+    <div class="vals">
+      <div><h3>Hecho a tu medida</h3><p>Nada de plantillas genéricas: partimos de cómo trabaja tu equipo y lo convertimos en software.</p></div>
+      <div><h3>Todo conectado</h3><p>Tu tienda, tu CRM y tu ERP hablan entre sí, para que no captures dos veces el mismo dato.</p></div>
+      <div><h3>Comunicación directa</h3><p>Hablas con quien construye tu proyecto, con avances semanales y sin tecnicismos.</p></div>
+      <div><h3>Acompañamiento</h3><p>Después del lanzamiento seguimos contigo con soporte, mejoras y capacitación.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="planes">
+  <div class="wrap">
+    <h2>Cotiza tu proyecto</h2>
+    <p class="lead">Cada negocio es distinto, así que cotizamos cada proyecto según lo que necesitas. Elige un servicio y escríbenos: te respondemos con una propuesta en menos de 24 horas hábiles.</p>
+    <div class="plans" id="plans"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2>Platiquemos de tu proyecto</h2>
+      <p>Cuéntanos qué necesitas y te respondemos en menos de 24 horas hábiles con una propuesta inicial.</p>
+      <dl>
+        <div><dt>Correo</dt><dd><a href="mailto:contacto@kodacode.com.mx">contacto@kodacode.com.mx</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/528117985690" target="_blank" rel="noopener">81 1798 5690</a></dd></div>
+        <div><dt>Horario</dt><dd>Lunes a viernes, 9:00 a 18:00</dd></div>
+      </dl>
+    </div>
+    <form id="f" novalidate>
+      <label>Nombre<input id="nombre" name="nombre" autocomplete="name" required></label>
+      <label>Correo<input id="correo" name="correo" type="email" autocomplete="email" required></label>
+      <label>Empresa<input id="empresa" name="empresa" autocomplete="organization"></label>
+      <label>Servicio
+        <select id="servicio" name="servicio">
+          <option>Landing Page</option><option>Ecommerce</option><option>CRM</option><option>ERP</option><option>Software a la medida</option><option>Aún no lo sé</option>
+        </select>
+      </label>
+      <label class="full">¿Qué te gustaría lograr?<textarea id="mensaje" name="mensaje" placeholder="Por ejemplo: quiero vender mis productos en línea y llevar el inventario en un solo lugar."></textarea></label>
+      <button class="cta full" type="submit" style="justify-content:center">Preparar mi mensaje</button>
+      <div id="ok" class="full" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="logo" data-koda="small" style="width:40px;height:40px"></span><span>Koda<b>Code</b></span></a>
+    <small>© 2026 KodaCode · CRM, Ecommerce, ERP, Landing pages y software a la medida</small>
+  </div>
+</footer>
+
+<script>
+{
+  // ---------- Logo: Koda, pomerania, entre llaves de código ----------
+  const fluff = (n, r, cx, cy, s, fill) => Array.from({length:n}, (_, i) => {
+    const a = i / n * Math.PI * 2;
+    return `<circle cx="${(cx + Math.cos(a) * r).toFixed(1)}" cy="${(cy + Math.sin(a) * r).toFixed(1)}" r="${s}" fill="${fill}"/>`;
+  }).join('');
+  const koda = big => `
+  <svg viewBox="${big ? '-40 0 280 210' : '10 8 180 180'}" width="100%" height="100%" role="img" aria-label="Logo de KodaCode: Koda, un pomerania">
+    ${big ? `<path class="koda-brL" d="M-8 80 L-30 108 L-8 136" fill="none" stroke="#d9863f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="koda-brR" d="M208 80 L230 108 L208 136" fill="none" stroke="#d9863f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+    <g class="koda-head">
+      <g class="koda-earL"><path d="M48 82 Q46 34 62 14 Q84 30 98 58 Z" fill="#a85a24"/><path d="M58 70 Q58 42 66 28 Q80 42 88 58 Z" fill="#2b211c"/></g>
+      <g class="koda-earR"><path d="M152 82 Q154 34 138 14 Q116 30 102 58 Z" fill="#a85a24"/><path d="M142 70 Q142 42 134 28 Q120 42 112 58 Z" fill="#2b211c"/></g>
+      ${fluff(18, 66, 100, 112, 20, '#b86a2e')}
+      <circle cx="100" cy="112" r="68" fill="#d9863f"/>
+      <circle cx="62" cy="150" r="20" fill="#f3dcb8"/><circle cx="138" cy="150" r="20" fill="#f3dcb8"/><circle cx="100" cy="164" r="26" fill="#f3dcb8"/>
+      <ellipse cx="100" cy="104" rx="54" ry="50" fill="#e39a55"/>
+      <path d="M58 92 Q100 40 142 92 Q122 76 100 96 Q78 76 58 92 Z" fill="#2b211c" opacity=".55"/>
+      <ellipse cx="76" cy="100" rx="15" ry="12" fill="#5a3a26" opacity=".5"/>
+      <ellipse cx="124" cy="100" rx="15" ry="12" fill="#5a3a26" opacity=".5"/>
+      <ellipse cx="100" cy="140" rx="40" ry="22" fill="#f6e7cf"/>
+      <ellipse cx="100" cy="128" rx="27" ry="20" fill="#f6e7cf"/>
+      <g class="koda-eye"><circle cx="77" cy="101" r="9.5" fill="#1a1410"/><circle cx="80" cy="97.5" r="3.2" fill="#fff"/></g>
+      <g class="koda-eye"><circle cx="123" cy="101" r="9.5" fill="#1a1410"/><circle cx="126" cy="97.5" r="3.2" fill="#fff"/></g>
+      <path d="M90 116 Q100 109 110 116 Q108 124 100 125 Q92 124 90 116 Z" fill="#1a1410"/>
+      <ellipse cx="96" cy="114.5" rx="3" ry="1.6" fill="#fff" opacity=".45"/>
+      <path class="koda-tongue" d="M93 132 Q93 147 100 148 Q107 147 107 132 Z" fill="#d4707c"/>
+      <path d="M100 125 V131 Q94 137 86 132 M100 131 Q106 137 114 132" fill="none" stroke="#1a1410" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+  </svg>`;
+  document.querySelectorAll('[data-koda]').forEach(el => el.innerHTML = koda(el.dataset.koda === 'big'));
+
+  // ---------- Servicios ----------
+  const ico = {
+    crm: '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9c0-4 3-6 7-6s7 2 7 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    eco: '<path d="M3 4h2l2.4 11h11L21 7H6.5M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm9 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    erp: '<path d="M4 20V10m6 10V4m6 16v-7m5 7H3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+    sw: '<path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3 15h2M10 9l-2 2 2 2m4-4 2 2-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    lp: '<path d="M3 5h18v14H3zM3 9h18M7 13h6m-6 3h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'
+  };
+  const svc = [
+    ['crm','#a85a24','#fff','CRM','Organiza a tus clientes, prospectos y ventas en un solo lugar, y deja de perder oportunidades en hojas de cálculo.',
+      ['Embudo de ventas visual','Seguimiento automático por correo y WhatsApp','Reportes de vendedores y metas','Acceso desde celular'],'equipos de ventas y servicios'],
+    ['eco','#a85a24','#fff','Ecommerce','Tu tienda en línea lista para vender las 24 horas, con pagos seguros y envíos integrados.',
+      ['Catálogo, carrito y pagos con tarjeta, OXXO o transferencia','Cálculo de envíos y guías','Panel para pedidos e inventario','Optimizada para Google y redes'],'marcas y comercios que quieren vender en línea'],
+    ['erp','#2b211c','#f6e7cf','ERP','Conecta compras, inventario, facturación y finanzas para ver tu negocio completo en tiempo real.',
+      ['Inventario y almacenes','Compras, ventas y facturación CFDI','Tableros de indicadores','Permisos por área y usuario'],'empresas que operan con varias áreas'],
+    ['lp','#d9863f','#2b211c','Landing page','Una página enfocada en convertir visitas en clientes, para lanzar un producto o una campaña.',
+      ['Diseño a la medida de tu marca','Formulario conectado a tu CRM o correo','Carga rápida y adaptada a celular','Medición con analítica'],'campañas, lanzamientos y profesionistas'],
+    ['sw','#5a3a26','#f6e7cf','Software a la medida','Aplicaciones móviles, web o de escritorio pensadas para resolver un proceso específico de tu negocio.',
+      ['Apps para iPhone y Android','Sistemas web internos y portales para clientes','Integración con tus sistemas actuales','Mantenimiento y nuevas versiones'],'negocios con procesos que ninguna herramienta resuelve']
+  ];
+  document.getElementById('svc').innerHTML = svc.map(([k,bg,fg,t,d,items,who]) => `
+    <article>
+      <div class="ic" style="background:${bg};color:${fg}"><svg viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg></div>
+      <h3>${t}</h3><p>${d}</p>
+      <ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>
+      <p class="for">Ideal para <b>${who}</b>.</p>
+    </article>`).join('');
+
+  // ---------- Proceso ----------
+  const steps = [
+    ['Diagnóstico','Una llamada para entender tu negocio, tus metas y cómo trabaja tu equipo hoy.'],
+    ['Propuesta y diseño','Te enviamos alcance, tiempos y costo, y diseñamos las pantallas antes de programar.'],
+    ['Desarrollo','Construimos por etapas y te mostramos avances funcionales cada semana.'],
+    ['Lanzamiento y soporte','Publicamos, capacitamos a tu equipo y seguimos contigo con soporte y mejoras.']
+  ];
+  document.getElementById('steps').innerHTML = steps.map(([t,d],i) => `<li><div class="dot">${i+1}</div><h3>${t}</h3><p>${d}</p></li>`).join('');
+
+  // ---------- Cotizar: cada botón abre un correo con su asunto ----------
+  const MAIL = 'contacto@kodacode.com.mx';
+  const quote = t => `mailto:${MAIL}?subject=${encodeURIComponent('Cotización - ' + t)}&body=${encodeURIComponent(`Hola KodaCode, me interesa cotizar: ${t}.\n\nMi negocio:\nLo que necesito:\nMi teléfono:`)}`;
+  const plans = [
+    ['Landing Page',['Una página a la medida de tu marca','Formulario de contacto','Dominio y hosting','Lista en pocas semanas'],false],
+    ['Ecommerce',['Catálogo y carrito de compra','Pagos en línea y envíos','Panel de pedidos','Capacitación incluida'],true],
+    ['CRM',['Embudo de ventas y contactos','Automatizaciones','Usuarios para tu equipo','Migración de tus datos'],false],
+    ['ERP',['Módulos según tu operación','Integración con tu tienda y CRM','Implementación por etapas','Soporte continuo'],false],
+    ['Software a la medida',['Apps móviles iOS y Android','Sistemas web a tu medida','Integraciones con lo que ya usas','Soporte y mejoras continuas'],false]
+  ];
+  document.getElementById('plans').innerHTML = plans.map(([t,items,hot]) => `
+    <div class="plan${hot ? ' hot' : ''}">
+      <h3>${t}</h3>
+      <ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>
+      <a class="cta" href="${quote(t)}" target="_blank" rel="noopener">Cotizar</a>
+    </div>`).join('');
+
+  // ---------- Formulario: arma el mensaje y lo envía por WhatsApp o correo ----------
+  const f = document.getElementById('f'), ok = document.getElementById('ok');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = k => f[k].value.trim();
+    ok.style.display = 'block';
+    if (!v('nombre') || !/^\S+@\S+\.\S+$/.test(v('correo'))) { ok.textContent = 'Escribe tu nombre y un correo válido para poder responderte.'; return; }
+    const txt = `Hola KodaCode, soy ${v('nombre')}${v('empresa') ? ' de ' + v('empresa') : ''}.\nMe interesa: ${v('servicio')}.\n${v('mensaje')}\nMi correo: ${v('correo')}`;
+    const wa = 'https://wa.me/528117985690?text=' + encodeURIComponent(txt);
+    const mail = 'mailto:contacto@kodacode.com.mx?subject=' + encodeURIComponent('Cotización - ' + v('servicio')) + '&body=' + encodeURIComponent(txt);
+    ok.innerHTML = '<span id="okt"></span><div class="btns"><a class="cta" target="_blank" rel="noopener" id="wa">Enviar por WhatsApp</a><a class="cta ghost" id="ml">Enviar por correo</a></div>';
+    document.getElementById('okt').textContent = `Listo, ${v('nombre')}. Elige cómo enviarnos tu mensaje:`;
+    document.getElementById('wa').href = wa;
+    document.getElementById('ml').href = mail;
+  });
+}
+</script>
+</body>
+</html>
